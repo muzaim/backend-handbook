@@ -8,7 +8,7 @@ Di sini, kita tidak hanya membahas teori, tetapi juga skenario sistem nyata, ala
 
 ---
 
-## Peta Kurikulum (10 Kategori Arsitektur - 54 Topik)
+## Peta Kurikulum (10 Kategori Arsitektur - 55 Topik)
 
 Seluruh materi di dalam repositori ini dikelompokkan ke dalam 10 folder kategori utama untuk mencerminkan perjalanan sebuah request dari fondasi penskalaan, lapisan pintu masuk trafik, identitas/keamanan, pemrosesan data, ketahanan sistem, sistem asinkron, delivery, protokol, perangkat lunak konkret, hingga pemantauan sistem produksi:
 
@@ -38,51 +38,51 @@ Seluruh materi di dalam repositori ini dikelompokkan ke dalam 10 folder kategori
 | performance-and-data/ (Akselerasi, Migrasi, & Akses Data Cepat)         |
 | 14. Caching              15. Database Indexing   16. SQL vs NoSQL       |
 | 17. Database Pagination  18. Zero-Downtime DB Migrations                |
-| 19. DB Concurrency Control                                              |
+| 19. DB Concurrency Control  20. MySQL vs PG vs MongoDB                  |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | resilience-and-fault-tolerance/ (Ketahanan & Penanganan Masalah)        |
-| 20. Timeouts             21. Retries             22. Exp. Backoff       |
-| 23. Circuit Breakers     24. Idempotency         25. Dist. Locking      |
-| 26. Payment Idempotency                                                 |
+| 21. Timeouts             22. Retries             23. Exp. Backoff       |
+| 24. Circuit Breakers     25. Idempotency         26. Dist. Locking      |
+| 27. Payment Idempotency                                                 |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | async-and-distributed-systems/ (Komunikasi Skala Besar)                 |
-| 27. Message Queues       28. Pub/Sub             29. Event-Driven Arch  |
-| 30. Dist. Transactions   31. Saga Pattern        32. CQRS Pattern       |
+| 28. Message Queues       29. Pub/Sub             30. Event-Driven Arch  |
+| 31. Dist. Transactions   32. Saga Pattern        33. CQRS Pattern       |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | infrastructure-and-delivery/ (Fondasi Operasional & Deployment)         |
-| 33. Service Discovery    34. CI/CD                                      |
+| 34. Service Discovery    35. CI/CD                                      |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | protocols-and-realtime/ (Protokol Berperforma Tinggi & Real-Time)       |
-| 35. gRPC & Protobuf      36. WebSockets & SSE    37. CDN & Edge Caching |
-| 38. Webhooks                                                            |
+| 36. gRPC & Protobuf      37. WebSockets & SSE    38. CDN & Edge Caching |
+| 39. Webhooks                                                            |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | tools-and-technologies/ (Perangkat Lunak Konkret High-Throughput)       |
-| 39. Docker               40. Kubernetes          41. Redis              |
-| 42. Apache Kafka         43. PostgreSQL          44. NGINX              |
-| 45. Jenkins              46. RabbitMQ            47. Elasticsearch      |
-| 48. PgBouncer            49. HAProxy             50. Kong Gateway       |
+| 40. Docker               41. Kubernetes          42. Redis              |
+| 43. Apache Kafka         44. PostgreSQL          45. NGINX              |
+| 46. Jenkins              47. RabbitMQ            48. Elasticsearch      |
+| 49. PgBouncer            50. HAProxy             51. Kong Gateway       |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | monitoring-and-observability/ (Pemantauan & Keandalan Sistem Produksi)  |
-| 51. Prometheus           52. Grafana             53. OpenTelemetry      |
-| 54. Centralized Logging                                                 |
+| 52. Prometheus           53. Grafana             54. OpenTelemetry      |
+| 55. Centralized Logging                                                 |
 +-------------------------------------------------------------------------+
 ```
 
@@ -118,6 +118,7 @@ Setiap folder memiliki dokumentasi dwibahasa: `README.md` (Bahasa Indonesia) dan
 - [Database Pagination](performance-and-data/pagination/README.md) - Teknik query bertahap membandingkan Offset Pagination ($O(N)$) vs Cursor/Keyset Pagination ($O(1)$) untuk mencegah database disk thrashing.
 - [Zero-Downtime DB Migrations](performance-and-data/zero-downtime-db-migrations/README.md) - Strategi transisi skema database tanpa downtime menggunakan Expand and Contract (Parallel Run) pattern.
 - [Database Concurrency Control](performance-and-data/database-concurrency-control/README.md) - Strategi kendali konkurensi di lapisan database membandingkan Pessimistic Locking (`SELECT ... FOR UPDATE`), Optimistic Locking (`version`), dan Atomic Conditional Update untuk mencegah lost update dan overselling.
+- [MySQL vs PostgreSQL vs MongoDB](performance-and-data/mysql-vs-postgresql-vs-mongodb/README.md) - Perbandingan head-to-head arsitektur storage engine, kelebihan & kekurangan masing-masing database (InnoDB vs Heap/JSONB vs WiredTiger BSON), implementasi Go, serta panduan pemilihan di sistem produksi.
 
 ### 5. Resilience & Fault Tolerance (`resilience-and-fault-tolerance/`)
 - [Timeouts](resilience-and-fault-tolerance/timeouts/README.md) - Batas waktu tunggu agar thread atau koneksi tidak menggantung selamanya.
