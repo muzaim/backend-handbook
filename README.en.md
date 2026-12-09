@@ -8,7 +8,7 @@ Here, we cover not just theory, but real-world industrial scenarios, why a techn
 
 ---
 
-## Curriculum Roadmap (10 Architectural Layers - 53 Topics)
+## Curriculum Roadmap (10 Architectural Layers - 54 Topics)
 
 All curriculum modules are categorized into 10 primary directories reflecting the lifecycle of a request from system scaling foundations, external ingress, security/identity, data acceleration, system resilience, asynchronous communication, operational delivery, high-performance protocols, concrete tooling, to production observability:
 
@@ -38,50 +38,51 @@ All curriculum modules are categorized into 10 primary directories reflecting th
 | performance-and-data/ (Acceleration, Migration, & Fast Data Access)     |
 | 14. Caching              15. Database Indexing   16. SQL vs NoSQL       |
 | 17. Database Pagination  18. Zero-Downtime DB Migrations                |
+| 19. DB Concurrency Control                                              |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | resilience-and-fault-tolerance/ (Reliability & Fault Handling)          |
-| 19. Timeouts             20. Retries             21. Exp. Backoff       |
-| 22. Circuit Breakers     23. Idempotency         24. Dist. Locking      |
-| 25. Payment Idempotency                                                 |
+| 20. Timeouts             21. Retries             22. Exp. Backoff       |
+| 23. Circuit Breakers     24. Idempotency         25. Dist. Locking      |
+| 26. Payment Idempotency                                                 |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
-| async-and-distributed-systems/ (Large-Scale Communication)               |
-| 26. Message Queues       27. Pub/Sub             28. Event-Driven Arch  |
-| 29. Dist. Transactions   30. Saga Pattern        31. CQRS Pattern       |
+| async-and-distributed-systems/ (Large-Scale Communication)              |
+| 27. Message Queues       28. Pub/Sub             29. Event-Driven Arch  |
+| 30. Dist. Transactions   31. Saga Pattern        32. CQRS Pattern       |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | infrastructure-and-delivery/ (Operational Foundations & Delivery)       |
-| 32. Service Discovery    33. CI/CD                                      |
+| 33. Service Discovery    34. CI/CD                                      |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | protocols-and-realtime/ (High-Performance Protocols & Real-Time)        |
-| 34. gRPC & Protobuf      35. WebSockets & SSE    36. CDN & Edge Caching |
-| 37. Webhooks                                                            |
+| 35. gRPC & Protobuf      36. WebSockets & SSE    37. CDN & Edge Caching |
+| 38. Webhooks                                                            |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | tools-and-technologies/ (Concrete High-Throughput Software)             |
-| 38. Docker               39. Kubernetes          40. Redis              |
-| 41. Apache Kafka         42. PostgreSQL          43. NGINX              |
-| 44. Jenkins              45. RabbitMQ            46. Elasticsearch      |
-| 47. PgBouncer            48. HAProxy             49. Kong Gateway       |
+| 39. Docker               40. Kubernetes          41. Redis              |
+| 42. Apache Kafka         43. PostgreSQL          44. NGINX              |
+| 45. Jenkins              46. RabbitMQ            47. Elasticsearch      |
+| 48. PgBouncer            49. HAProxy             50. Kong Gateway       |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | monitoring-and-observability/ (Production Monitoring & Reliability)     |
-| 50. Prometheus           51. Grafana             52. OpenTelemetry      |
-| 53. Centralized Logging                                                 |
+| 51. Prometheus           52. Grafana             53. OpenTelemetry      |
+| 54. Centralized Logging                                                 |
 +-------------------------------------------------------------------------+
 ```
 
@@ -116,6 +117,7 @@ Every folder contains bilingual documentation: `README.md` (Indonesian) and `REA
 - [SQL vs NoSQL](performance-and-data/sql-vs-nosql/README.en.md) - Comparing transactional consistency (ACID) against horizontal scale-out and flexible schemas.
 - [Database Pagination](performance-and-data/pagination/README.en.md) - Paginating large result sets comparing Offset ($O(N)$) vs Keyset/Cursor-based pagination ($O(1)$) to eliminate buffer thrashing.
 - [Zero-Downtime DB Migrations](performance-and-data/zero-downtime-db-migrations/README.en.md) - Safe, zero-downtime database schema evolutions using the Expand and Contract (Parallel Run) pattern.
+- [Database Concurrency Control](performance-and-data/database-concurrency-control/README.en.md) - Database-layer concurrency strategies comparing Pessimistic Locking (`SELECT ... FOR UPDATE`), Optimistic Locking (`version`), and Atomic Conditional Updates to prevent lost updates and overselling.
 
 ### 5. Resilience & Fault Tolerance (`resilience-and-fault-tolerance/`)
 - [Timeouts](resilience-and-fault-tolerance/timeouts/README.en.md) - Enforcing upper latency bounds to prevent runaway thread starvation.
@@ -163,6 +165,14 @@ Every folder contains bilingual documentation: `README.md` (Indonesian) and `REA
 - [Grafana](monitoring-and-observability/grafana/README.en.md) - Central visualization dashboard unifying metrics, logs, and distributed traces.
 - [OpenTelemetry](monitoring-and-observability/opentelemetry/README.en.md) - Vendor-neutral observability framework for distributed tracing and context propagation.
 - [Centralized Logging](monitoring-and-observability/centralized-logging/README.en.md) - High-volume structured log aggregation (JSON) using Grafana Loki / Elasticsearch stacks.
+
+---
+
+## End-to-End Real-Case Handbooks
+
+Alongside the 10 foundational reference layers above, the `real-case/` directory provides end-to-end production system tracks combining these patterns into a single cohesive architecture:
+
+- [High-Throughput Ticketing Backend Engineering Handbook](real-case/high-throughput-ticketing/README.en.md) (`real-case/high-throughput-ticketing/`) - A 15-chapter bilingual engineering handbook from fundamentals to production system design and interview preparation for high-throughput ticketing systems (100,000 concurrent users competing for 5,000 concert tickets) built with Golang, Gin, PostgreSQL, Redis, RabbitMQ, Nginx, Prometheus + Grafana, and k6.
 
 ---
 

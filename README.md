@@ -8,7 +8,7 @@ Di sini, kita tidak hanya membahas teori, tetapi juga skenario sistem nyata, ala
 
 ---
 
-## Peta Kurikulum (10 Kategori Arsitektur - 53 Topik)
+## Peta Kurikulum (10 Kategori Arsitektur - 54 Topik)
 
 Seluruh materi di dalam repositori ini dikelompokkan ke dalam 10 folder kategori utama untuk mencerminkan perjalanan sebuah request dari fondasi penskalaan, lapisan pintu masuk trafik, identitas/keamanan, pemrosesan data, ketahanan sistem, sistem asinkron, delivery, protokol, perangkat lunak konkret, hingga pemantauan sistem produksi:
 
@@ -38,50 +38,51 @@ Seluruh materi di dalam repositori ini dikelompokkan ke dalam 10 folder kategori
 | performance-and-data/ (Akselerasi, Migrasi, & Akses Data Cepat)         |
 | 14. Caching              15. Database Indexing   16. SQL vs NoSQL       |
 | 17. Database Pagination  18. Zero-Downtime DB Migrations                |
+| 19. DB Concurrency Control                                              |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | resilience-and-fault-tolerance/ (Ketahanan & Penanganan Masalah)        |
-| 19. Timeouts             20. Retries             21. Exp. Backoff       |
-| 22. Circuit Breakers     23. Idempotency         24. Dist. Locking      |
-| 25. Payment Idempotency                                                 |
+| 20. Timeouts             21. Retries             22. Exp. Backoff       |
+| 23. Circuit Breakers     24. Idempotency         25. Dist. Locking      |
+| 26. Payment Idempotency                                                 |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | async-and-distributed-systems/ (Komunikasi Skala Besar)                 |
-| 26. Message Queues       27. Pub/Sub             28. Event-Driven Arch  |
-| 29. Dist. Transactions   30. Saga Pattern        31. CQRS Pattern       |
+| 27. Message Queues       28. Pub/Sub             29. Event-Driven Arch  |
+| 30. Dist. Transactions   31. Saga Pattern        32. CQRS Pattern       |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | infrastructure-and-delivery/ (Fondasi Operasional & Deployment)         |
-| 32. Service Discovery    33. CI/CD                                      |
+| 33. Service Discovery    34. CI/CD                                      |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | protocols-and-realtime/ (Protokol Berperforma Tinggi & Real-Time)       |
-| 34. gRPC & Protobuf      35. WebSockets & SSE    36. CDN & Edge Caching |
-| 37. Webhooks                                                            |
+| 35. gRPC & Protobuf      36. WebSockets & SSE    37. CDN & Edge Caching |
+| 38. Webhooks                                                            |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | tools-and-technologies/ (Perangkat Lunak Konkret High-Throughput)       |
-| 38. Docker               39. Kubernetes          40. Redis              |
-| 41. Apache Kafka         42. PostgreSQL          43. NGINX              |
-| 44. Jenkins              45. RabbitMQ            46. Elasticsearch      |
-| 47. PgBouncer            48. HAProxy             49. Kong Gateway       |
+| 39. Docker               40. Kubernetes          41. Redis              |
+| 42. Apache Kafka         43. PostgreSQL          44. NGINX              |
+| 45. Jenkins              46. RabbitMQ            47. Elasticsearch      |
+| 48. PgBouncer            49. HAProxy             50. Kong Gateway       |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 | monitoring-and-observability/ (Pemantauan & Keandalan Sistem Produksi)  |
-| 50. Prometheus           51. Grafana             52. OpenTelemetry      |
-| 53. Centralized Logging                                                 |
+| 51. Prometheus           52. Grafana             53. OpenTelemetry      |
+| 54. Centralized Logging                                                 |
 +-------------------------------------------------------------------------+
 ```
 
@@ -116,6 +117,7 @@ Setiap folder memiliki dokumentasi dwibahasa: `README.md` (Bahasa Indonesia) dan
 - [SQL vs NoSQL](performance-and-data/sql-vs-nosql/README.md) - Perbandingan integritas transaksional (ACID) versus skalabilitas horizontal dan skema fleksibel.
 - [Database Pagination](performance-and-data/pagination/README.md) - Teknik query bertahap membandingkan Offset Pagination ($O(N)$) vs Cursor/Keyset Pagination ($O(1)$) untuk mencegah database disk thrashing.
 - [Zero-Downtime DB Migrations](performance-and-data/zero-downtime-db-migrations/README.md) - Strategi transisi skema database tanpa downtime menggunakan Expand and Contract (Parallel Run) pattern.
+- [Database Concurrency Control](performance-and-data/database-concurrency-control/README.md) - Strategi kendali konkurensi di lapisan database membandingkan Pessimistic Locking (`SELECT ... FOR UPDATE`), Optimistic Locking (`version`), dan Atomic Conditional Update untuk mencegah lost update dan overselling.
 
 ### 5. Resilience & Fault Tolerance (`resilience-and-fault-tolerance/`)
 - [Timeouts](resilience-and-fault-tolerance/timeouts/README.md) - Batas waktu tunggu agar thread atau koneksi tidak menggantung selamanya.
@@ -163,6 +165,14 @@ Setiap folder memiliki dokumentasi dwibahasa: `README.md` (Bahasa Indonesia) dan
 - [Grafana](monitoring-and-observability/grafana/README.md) - Pusat visualisasi operasional (Single Pane of Glass) untuk metrik, log, dan trace.
 - [OpenTelemetry](monitoring-and-observability/opentelemetry/README.md) - Standar observabilitas industri terpadu untuk distributed tracing dan context propagation.
 - [Centralized Logging](monitoring-and-observability/centralized-logging/README.md) - Agregasi log terstruktur (JSON) skala besar menggunakan Grafana Loki / Elasticsearch.
+
+---
+
+## Studi Kasus End-to-End (Real-Case Handbooks)
+
+Selain 10 layer referensi fondasi di atas, folder `real-case/` menyajikan kurikulum studi kasus sistem produksi dari hulu ke hilir yang menggabungkan seluruh konsep ke dalam satu arsitektur nyata:
+
+- [High-Throughput Ticketing Backend Engineering Handbook](real-case/high-throughput-ticketing/README.md) (`real-case/high-throughput-ticketing/`) - Panduan 15 bab bilingual dari dasar hingga production system design & interview prep untuk membangun sistem ticketing bertrafik tinggi (100.000 concurrent users memperebutkan 5.000 tiket konser) menggunakan Golang, Gin, PostgreSQL, Redis, RabbitMQ, Nginx, Prometheus + Grafana, dan k6.
 
 ---
 
